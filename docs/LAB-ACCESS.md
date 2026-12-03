@@ -17,7 +17,7 @@ You should have received a **lab credential sheet** with the following informati
 | **VPN Username** | _(on your credential sheet)_ |
 | **VPN Password** | _(on your credential sheet)_ |
 | **Lab access method** | SecureCRT (Part 2) |
-| **Device addresses** | `198.18.1.11` to `198.18.1.16` (routers), `198.18.1.21` to `198.18.1.26` (hosts), listed in Part 2 |
+| **Device addresses** | `198.18.1.11` to `198.18.1.16` (routers), `198.18.1.21` to `198.18.1.26` (hosts), listed in Part 2 and on the [Lab Reference](REFERENCE.md) page |
 | **Device login** | Username `cisco`, password `cisco` (the same on every device) |
 
 !!! tip ""
@@ -96,7 +96,7 @@ Instead of typing 12 sessions by hand, run the script **[Create-Sessions.py](sec
     **The script does not save the password.** You type `cisco` each time you connect. It is safe to run the script again: it overwrites the sessions with the same names.
 
 !!! tip ""
-    **Script did not run?** Tell a proctor which message you got. As a fallback, create each session by hand: **File > Quick Connect...**, protocol **SSH2**, the hostname from the table above, username `cisco`.
+    **Script did not run?** Tell a proctor which message you got. As a fallback, see [Connect without the script](REFERENCE.md#connect-without-the-script) on the Lab Reference page, or create each session by hand: **File > Quick Connect...**, protocol **SSH2**, the hostname from the table above, username `cisco`.
 
 ---
 

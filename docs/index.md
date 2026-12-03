@@ -18,6 +18,7 @@ attached to its Gi0/0/0/5 port. R2 to R6 are already configured. **You build R1*
 | | Task | You will | Time |
 |---|---|---|---|
 | 0 | [Lab Access](LAB-ACCESS.md) | Connect to the lab network (VPN) and open SecureCRT sessions to every device | - |
+| | [Lab Reference](REFERENCE.md) | Look up device addresses, logins, labels and pseudowire details | - |
 | 1 | [XR Basics](TASK1.md) | Learn `commit`, `abort` and rollback, and enable R1's core ports | 30 min |
 | 2 | [Underlay](TASK2.md) | Bring up OSPF, SR-MPLS and TI-LFA on R1 | 30 min |
 | 3 | [Port-Based PW](TASK3.md) | Connect alpine-1 and alpine-4 with a port-based pseudowire (R1 to R4) | 30 min |

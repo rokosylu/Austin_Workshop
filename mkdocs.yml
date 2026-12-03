@@ -34,6 +34,7 @@ exclude_docs: |
 nav:
   - Home: index.md
   - Lab Access: LAB-ACCESS.md
+  - Lab Reference: REFERENCE.md
   - Task 1 - XR Basics: TASK1.md
   - Task 2 - Underlay: TASK2.md
   - Task 3 - Port-Based PW: TASK3.md

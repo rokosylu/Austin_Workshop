@@ -9,6 +9,17 @@ Take a backup before and after each device change with `backups/backup-configs.s
 
 ---
 
+## 2026-12-03
+
+### New student page: Lab Reference
+- **Request (instructor):** a page with the basic lab information, for use if the SecureCRT script does not work.
+- **Added:** `docs/REFERENCE.md` (top tab "Lab Reference"): logins, router and host management IPs, Loopback0 and Prefix-SID labels,
+  host data addresses, VLANs and static routes, core link addressing, OSPF/SR/LDP basics, the four pseudowires with pw-ids, which
+  devices each task uses, and "Connect without the script" (SecureCRT Quick Connect and plain `ssh`).
+- **Linked from:** the Home task table and `LAB-ACCESS.md` (the credentials table and the script-fallback note).
+- **Source:** values copied from `XR_PW_Workshop_Tracker.xlsx` and `DEVICES.md`; they were not re-read from the live devices.
+  Naming details (xconnect group and p2p names, config file names) were left out on purpose.
+
 ## 2026-11-20
 
 ### Guide renamed to "Austin XR PW Services Workshop"
