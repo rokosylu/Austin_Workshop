@@ -1,7 +1,19 @@
 # Lab Reference
 
-Everything you need to find and log in to the lab devices in one place. Keep this page open while you work.
+Everything you need to find and log in to the lab in one place. Keep this page open while you work.
 If the SecureCRT script from [Lab Access](LAB-ACCESS.md) does not work, use [Connect without the script](#connect-without-the-script).
+
+## CML Access
+
+The lab runs in Cisco Modeling Labs (CML). Open it in a web browser to see the topology and the state of each device.
+
+| What | Value |
+|---|---|
+| Address | [https://198.18.134.1/login](https://198.18.134.1/login) |
+| Username | `admin` |
+| Password | `C1sco12345` |
+
+You must be connected to the VPN first. Your browser may warn about the certificate, because the address is an IP number; this is expected in the lab.
 
 ## Logins
 

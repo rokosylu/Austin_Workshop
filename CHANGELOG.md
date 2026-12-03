@@ -11,6 +11,13 @@ Take a backup before and after each device change with `backups/backup-configs.s
 
 ## 2026-12-03
 
+### Lab Reference: CML Access section added
+- **Request (instructor):** a "CML Access" block at the top of the Lab Reference page with the CML address and the `admin` login.
+  The instructor explicitly chose to publish the password. The page is public, so it is visible to anyone; the CML address is only
+  reachable over the VPN.
+- **Not checked:** I did not open the CML address or test the login. The certificate-warning sentence is a hedge, not something I saw.
+- `austin_session_details.xlsx` (per-session VPN credentials) was **not** added to any page or committed; the instructor shows it on screen.
+
 ### New student page: Lab Reference
 - **Request (instructor):** a page with the basic lab information, for use if the SecureCRT script does not work.
 - **Added:** `docs/REFERENCE.md` (top tab "Lab Reference"): logins, router and host management IPs, Loopback0 and Prefix-SID labels,
