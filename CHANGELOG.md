@@ -16,7 +16,6 @@ Take a backup before and after each device change with `backups/backup-configs.s
   The instructor explicitly chose to publish the password. The page is public, so it is visible to anyone; the CML address is only
   reachable over the VPN.
 - **Not checked:** I did not open the CML address or test the login. The certificate-warning sentence is a hedge, not something I saw.
-- `austin_session_details.xlsx` (per-session VPN credentials) was **not** added to any page or committed; the instructor shows it on screen.
 
 ### New student page: Lab Reference
 - **Request (instructor):** a page with the basic lab information, for use if the SecureCRT script does not work.
@@ -28,6 +27,22 @@ Take a backup before and after each device change with `backups/backup-configs.s
   Naming details (xconnect group and p2p names, config file names) were left out on purpose.
 
 ## 2026-11-20
+
+### Repo made public; guide published with GitHub Pages
+- **Request (instructor):** make the repo public, then publish the guide.
+- **Before going public:** scanned the whole git history for password hashes, keys and tokens (none found); the backups folder with
+  hashes is git-ignored. The history still contains the instructor's work email and the `cisco`/`cisco` lab logins, and the guides show
+  the dCloud RTP VPN address.
+- **Done:** `gh repo edit --visibility public`; added `.github/workflows/pages.yml` (builds with `mkdocs build --strict` and deploys on
+  every push that touches `docs/`, `mkdocs.yml` or `requirements.txt`) and enabled Pages with the "GitHub Actions" source. Commit `8040274`.
+- **Live at:** https://rokosylu.github.io/Austin_Workshop/ (home page, Tasks 1 and 4, Answers, Lab Access, the script download and an image
+  all returned HTTP 200). The workflow run shows a Node.js 20 deprecation notice for the actions; it does not affect the build.
+
+### Baseline check after the new CML session
+- **Checked (read-only):** after the instructor started a fresh session from the checkpoint, all 12 devices answered; fresh backup
+  `backups/20261120-092607` was identical to `baselines/task1-start` for R1-R6 and the six hosts. Live: R1 shut and blank, R2-R6 OSPF
+  neighbours FULL with Gi0/0/0/5 shut and no xconnects, loopback pings between R2/R4/R5/R3/R6 at 100%, hosts with the addresses in
+  `configs/alpine/`. R3, R6 and R1 show no LDP neighbours, which is expected until a PW exists. No device was changed.
 
 ### Guide renamed to "Austin XR PW Services Workshop"
 - **Request (instructor):** the site title was "IOS XR Pseudowire Workshop".
@@ -51,13 +66,22 @@ Take a backup before and after each device change with `backups/backup-configs.s
   needed a blank line before them (GitHub accepts it, MkDocs does not); the SecureCRT script is a download link in `LAB-ACCESS.md`.
 - **Verified:** `mkdocs build --strict` passes; the built pages have no leftover `!!!` or `===` markers; Home, Lab Access, Task 1
   and Answers were checked as rendered screenshots (Tasks 2 to 4 were checked in the HTML only).
-- **Not done:** the guides are not published anywhere yet (no GitHub Pages workflow). On GitHub the `docs/*.md` files show the
-  box and tab markup unrendered, so read them in the built site.
+- **Publishing:** see the GitHub Pages entry above (added the same day). On GitHub the `docs/*.md` files show the box and tab markup
+  unrendered, so read them in the built site.
 - **Removed:** a stray `up.txt` in the repo root (untracked, uptime check commands).
 - `DEVICES.md` task links now point to `docs/TASKn.md`. Note that `DEVICES.md` was generated from the tracker by a script that no
   longer exists, so edit it by hand from now on.
 
 ## 2026-11-19
+
+### All routers restored to the student start state
+- **Why:** the instructor had worked through the finished lab (Tasks 2-4 built on R1-R6) and wanted a clean student state before
+  checkpointing the lab.
+- **Done:** `backups/restore-configs.sh -d baselines/task1-start -r -y` (replace mode, routers only; hosts were not touched). Verified
+  with a fresh backup, `backups/20261119-200013`, identical to `baselines/task1-start` for R1-R6. R1: ports shut, no OSPF/LDP/l2vpn;
+  R2 and R4 checked live (OSPF neighbours FULL, no xconnects).
+- **Before that:** a read-only check after the CML restart found the hosts identical to baseline but the routers still holding the
+  Task 2-4 configuration (the restart kept it); the instructor then asked for the restore.
 
 ### TASK4.md Step 0: removed leading spaces on the first output line
 - **Changed (instructor):** the `inet 192.168.10.2/24 ...` line in Step 0 was indented four spaces (copied verbatim from the host's
